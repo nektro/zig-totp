@@ -6,7 +6,7 @@ const nio = @import("nio");
 pub fn totp(digits: comptime_int, Hash: type, epoch: u64, X: u64, K: *const [Hash.digest_length]u8, time_now_s: u64) [digits]u8 {
     const T = (time_now_s - epoch) / X;
     var Thex: [16]u8 = undefined;
-    _ = std.fmt.bufPrint(&Thex, "{X:0>16}", .{T}) catch unreachable;
+    _ = std.fmt.bufPrint(&Thex, "{x:0>16}", .{T}) catch unreachable;
     const Hmac = std.crypto.auth.hmac.Hmac(Hash);
     var HS: [Hmac.mac_length]u8 = undefined;
     Hmac.create(&HS, &extras.from_hex(&Thex), K);
